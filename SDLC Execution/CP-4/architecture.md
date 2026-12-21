@@ -2,7 +2,7 @@
 
 - **Ticket:** CP-4
 - **Stage:** 2 — Architecture
-- **Status:** Proposed for design review
+- **Status:** Approved and implemented
 - **Related Requirement:** `SDLC Execution/CP-4/requirements.md`
 
 ## 1. Architecture Summary
@@ -13,7 +13,7 @@ CP-4 is implemented as a presentation-focused React/Vite feature with static fix
 
 | Concern | Technology | Rationale |
 |---|---|---|
-| Application | React + Vite | Matches the requested portal implementation stack and provides a lightweight SPA. |
+| Application | React + TypeScript + Vite | Matches the requested portal implementation stack and provides a lightweight typed SPA. |
 | UI | React components/CSS | Keeps dashboard presentation modular and responsive. |
 | Progress visuals | CSS/SVG circular indicator | Provides visible ring/graph semantics without a visualization dependency. |
 | Fixture data | Central TypeScript/JavaScript module | Keeps dashboard values configurable and accessible to components and tests. |

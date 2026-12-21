@@ -8,9 +8,10 @@
 
 | Check | Command | Result |
 |---|---|---|
+| TypeScript check | `npm run typecheck` | Passed |
 | Component tests | `npm run test -- --reporter=dot` | 3 tests passed |
 | Production build | `npm run build` | Passed |
-| Playwright happy path | `npx playwright test` | 1 test passed |
+| Playwright happy path | `npm run test:e2e` | 1 test passed |
 | Browser setup | `npx playwright install chromium` | Chromium installed for validation |
 
 ## Acceptance Coverage

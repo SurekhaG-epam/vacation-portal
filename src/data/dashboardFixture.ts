@@ -1,4 +1,19 @@
-export const dashboardFixture = {
+export interface LeaveCardFixture {
+  id: string
+  title: string
+  value: string
+  progressLabel: string
+}
+
+export interface RequestCategoryFixture {
+  label: string
+  count: number
+}
+
+export const dashboardFixture: {
+  leaveCards: LeaveCardFixture[]
+  requestCategories: RequestCategoryFixture[]
+} = {
   leaveCards: [
     { id: 'regular', title: 'Regular vacation', value: '32.1d', progressLabel: 'Regular vacation balance' },
     { id: 'overtime', title: 'Overtime vacation', value: '0h', progressLabel: 'Overtime vacation balance' },

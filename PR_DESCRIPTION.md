@@ -2,7 +2,7 @@
 
 ## Summary
 
-- Added the CP-4 vacation dashboard overview with fixture-driven React components.
+- Added the CP-4 vacation dashboard overview with typed fixture-driven React/TypeScript components.
 - Added exact navigation tabs: Dashboard, Requests, Balances, and Notifications.
 - Added the exact `+ Add request` action.
 - Added Regular vacation, Overtime vacation, and Sick leave overview cards with circular progress indicators.

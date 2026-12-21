@@ -1,7 +1,7 @@
-import LeaveBalanceCard from './components/LeaveBalanceCard.jsx'
-import { dashboardFixture } from './data/dashboardFixture.js'
+import LeaveBalanceCard from './components/LeaveBalanceCard'
+import { dashboardFixture } from './data/dashboardFixture'
 
-const tabs = ['Dashboard', 'Requests', 'Balances', 'Notifications']
+const tabs = ['Dashboard', 'Requests', 'Balances', 'Notifications'] as const
 
 export default function App() {
   return (
@@ -9,7 +9,11 @@ export default function App() {
       <header className="topbar">
         <nav aria-label="Primary navigation">
           {tabs.map((tab) => (
-            <button type="button" className={tab === 'Dashboard' ? 'nav-tab active' : 'nav-tab'} key={tab}>
+            <button
+              type="button"
+              className={tab === 'Dashboard' ? 'nav-tab active' : 'nav-tab'}
+              key={tab}
+            >
               {tab}
             </button>
           ))}
@@ -32,7 +36,12 @@ export default function App() {
         <h1 id="my-requests-heading">My requests</h1>
         <div className="request-filters" role="group" aria-label="Request category filters">
           {dashboardFixture.requestCategories.map((category) => (
-            <button type="button" className="filter" key={category.label} aria-label={`${category.label} ${category.count} requests`}>
+            <button
+              type="button"
+              className="filter"
+              key={category.label}
+              aria-label={`${category.label} ${category.count} requests`}
+            >
               <span>{category.label}</span>
               <span className="badge" aria-label={`${category.count} requests`}>{category.count}</span>
             </button>

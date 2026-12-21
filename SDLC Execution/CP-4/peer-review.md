@@ -14,11 +14,11 @@
 
 ## Findings
 
-No high-confidence correctness, security, error-handling, test-coverage, clarity, DRY, or dependency-safety issues were identified.
+No unresolved high-confidence correctness, security, error-handling, test-coverage, clarity, DRY, or dependency-safety issues remain. A final review identified one capitalization mismatch and weak collection assertions; both were corrected before verification.
 
 ## Review Notes
 
-- CP-4 remains static and presentation-focused.
+- CP-4 uses a typed TSX implementation and remains static and presentation-focused.
 - Required labels and values are centralized or asserted exactly.
 - Accessible roles and text labels support automated verification.
 - Circular indicators have accessible names.
