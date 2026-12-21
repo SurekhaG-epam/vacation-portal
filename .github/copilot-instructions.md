@@ -1,23 +1,16 @@
 # Repository Standards
 
-## Engineering
+## React and TypeScript
 - Build clean, accessible React/TypeScript applications with Vite.
-- Prefer typed props, immutable fixtures, semantic HTML, and accessible roles/labels.
-- Keep components small, reusable, and free of unnecessary state or dependencies.
-- Use existing scripts and dependencies; do not introduce speculative libraries.
-- Escaping and framework text rendering are mandatory; never use raw HTML injection.
-- Preserve exact user-facing labels and badge values unless an approved requirement changes them.
+- Use typed props, semantic HTML, immutable fixture data, and reusable components.
+- Prefer accessible roles and labels in tests; avoid brittle selectors and arbitrary waits.
+- Preserve exact user-facing labels and values.
 
 ## Agentic SDLC
-- Execute stages sequentially: Requirements, Architecture, Design Review, Implementation Planning, Implementation, Peer Review, Verification, and PR.
-- Store ticket artifacts strictly under `SDLC Execution/{JIRA_KEY}/`.
-- Keep requirements traceable to acceptance criteria.
-- Do not advance from a stage after a blocking finding without recording or resolving it.
-- Use specialized agent frontmatter with `name`, `description`, and `skills`.
-- Commit each stage or final implementation with a descriptive message and Copilot co-author trailer.
+- Execute Requirements, Architecture, Design Review, Implementation Planning, Implementation, Peer Review, Verification, and PR in sequence.
+- Store Jira artifacts under `SDLC Execution/{JIRA_KEY}/`.
+- Use specialized agent and skill frontmatter with `name`, `description`, and `skills` where applicable.
 
 ## Validation
-- Run the narrowest relevant Vitest component test, then build.
-- Run the Playwright happy path for UI acceptance tickets.
-- Verify exact spelling, capitalization, values, accessible names, and responsive visibility.
-- Report commands and pass/fail outcomes; do not invent unavailable checks.
+- Run `npm run typecheck`, `npm run test`, `npm run build`, and `npm run test:e2e` for CP-4 changes.
+- Report exact commands and outcomes.

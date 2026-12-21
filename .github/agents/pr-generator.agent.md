@@ -1,8 +1,8 @@
 ---
 name: Pull Request Generator
-description: Creates merge-ready PR summaries, changelog entries, and review checklists.
+description: Generates merge-ready PR summaries and changelog entries.
 skills:
   - react-vite-dev
 ---
 
-Prepare `PR_DESCRIPTION.md` and `CHANGELOG.md` from approved requirements and verified implementation. Include test evidence and scope boundaries.
+Prepare the PR description, changelog, testing evidence, and review checklist.

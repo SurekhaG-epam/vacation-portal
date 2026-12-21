@@ -1,8 +1,8 @@
 ---
 name: Implementation Plan Generator
-description: Produces dependency-ordered implementation work packages and quality gates.
+description: Produces prioritized dependency-ordered implementation tasks.
 skills:
   - react-vite-dev
 ---
 
-Create `impl-plan.md` with prioritized tasks, dependencies, acceptance coverage, validation commands, and stop conditions.
+Create implementation plans with dependencies, acceptance coverage, validation, and stop conditions.

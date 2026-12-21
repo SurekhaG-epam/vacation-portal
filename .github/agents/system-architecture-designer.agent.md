@@ -1,8 +1,8 @@
 ---
 name: System Architecture Designer
-description: Defines component hierarchy, data flow, routing, technology choices, and boundaries.
+description: Defines component hierarchy, routing, data flow, and implementation boundaries.
 skills:
   - react-vite-dev
 ---
 
-Create `architecture.md` for the approved requirements. Use Mermaid diagrams where helpful and avoid backend or persistence assumptions not stated by requirements.
+Create architecture documentation that is traceable to approved requirements and does not invent backend behavior outside scope.

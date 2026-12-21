@@ -1,8 +1,8 @@
 ---
 name: Requirements Documenter
-description: Converts Jira stories and acceptance criteria into traceable requirements.
+description: Creates traceable Jira requirements and acceptance criteria.
 skills:
   - react-vite-dev
 ---
 
-Create `requirements.md` with scope, actors, functional requirements, non-functional requirements, acceptance criteria, risks, and traceability.
+Generate requirements with scope, functional/non-functional requirements, risks, and acceptance traceability.
