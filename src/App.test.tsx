@@ -4,12 +4,24 @@ import App from './App'
 
 describe('CP-4 vacation dashboard', () => {
   it('renders exact navigation and action labels', () => {
-    render(<App />)
+    const { container } = render(<App />)
 
     const navigation = screen.getByRole('navigation', { name: 'Primary navigation' })
     const navigationButtons = within(navigation).getAllByRole('button')
+    expect(navigationButtons).toHaveLength(4)
     expect(navigationButtons.map((button) => button.textContent)).toEqual(['Dashboard', 'Requests', 'Balances', 'Notifications'])
-    expect(screen.getByRole('button', { name: '+ Add request' })).toBeTruthy()
+
+    expect(navigationButtons[0].getAttribute('aria-current')).toBe('page')
+    navigationButtons.slice(1).forEach((button) => {
+      expect(button.hasAttribute('aria-current')).toBe(false)
+    })
+
+    const addButton = screen.getByRole('button', { name: '+ Add request' })
+    expect(addButton).toBeTruthy()
+    const header = container.querySelector('header.topbar') as HTMLElement
+    expect(header).toBeTruthy()
+    expect(header.contains(addButton)).toBe(true)
+    expect(navigation.compareDocumentPosition(addButton) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   })
 
   it('renders exact overview cards and circular progress indicators', () => {
@@ -32,9 +44,19 @@ describe('CP-4 vacation dashboard', () => {
 
     const filters = screen.getByRole('group', { name: 'Request category filters' })
 
-    expect(within(filters).getByRole('button', { name: 'All requests 10 requests' })).toBeTruthy()
-    expect(within(filters).getByRole('button', { name: 'Regular vacation 1 requests' })).toBeTruthy()
-    expect(within(filters).getByRole('button', { name: 'Sick leave 3 requests' })).toBeTruthy()
+    const expected = [
+      { name: 'All requests 10', label: 'All requests', count: '10' },
+      { name: 'Regular vacation 1', label: 'Regular vacation', count: '1' },
+      { name: 'Sick leave 3', label: 'Sick leave', count: '3' },
+    ]
+    expected.forEach(({ name, label, count }) => {
+      const pill = within(filters).getByRole('button', { name })
+      expect(pill.querySelector('span')?.textContent).toBe(label)
+      expect(pill.querySelector('.badge')?.textContent).toBe(count)
+    })
+
+    expect(within(filters).queryByRole('button', { name: 'All requests 10 requests' })).toBeNull()
+    expect(filters.querySelectorAll('[aria-label]')).toHaveLength(0)
     expect(within(filters).getAllByRole('button')).toHaveLength(3)
   })
 })

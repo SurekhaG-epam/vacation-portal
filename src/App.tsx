@@ -13,6 +13,7 @@ export default function App() {
               type="button"
               className={tab === 'Dashboard' ? 'nav-tab active' : 'nav-tab'}
               key={tab}
+              aria-current={tab === 'Dashboard' ? 'page' : undefined}
             >
               {tab}
             </button>
@@ -40,10 +41,9 @@ export default function App() {
               type="button"
               className="filter"
               key={category.label}
-              aria-label={`${category.label} ${category.count} requests`}
             >
-              <span>{category.label}</span>
-              <span className="badge" aria-label={`${category.count} requests`}>{category.count}</span>
+              <span>{category.label}</span>{' '}
+              <span className="badge">{category.count}</span>
             </button>
           ))}
         </div>
