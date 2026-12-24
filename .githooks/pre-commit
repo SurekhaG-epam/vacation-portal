@@ -1,0 +1,43 @@
+#!/usr/bin/env sh
+set -eu
+
+ROOT="$(git rev-parse --show-toplevel)"
+cd "$ROOT"
+
+fail() {
+  echo "Vacation Portal pre-commit: $1" >&2
+  exit 1
+}
+
+for file in \
+  "SDLC Execution/CP-4/requirements.md" \
+  "SDLC Execution/CP-4/architecture.md" \
+  "SDLC Execution/CP-4/impl-plan.md"
+do
+  git cat-file -e ":$file" 2>/dev/null || fail "required SDLC document is missing from the index: $file"
+done
+
+for file in src/App.tsx src/App.test.tsx src/data/dashboardFixture.ts e2e/dashboard.spec.js; do
+  git cat-file -e ":$file" 2>/dev/null || fail "required UI source or test file is missing from the index: $file"
+done
+
+check_text() {
+  file="$1"
+  text="$2"
+  git grep --cached -F -q -- "$text" -- "$file" || fail "expected UI text '$text' is missing from staged $file"
+}
+
+for tab in Dashboard Requests Balances Notifications; do
+  check_text src/App.tsx "$tab"
+done
+
+for card in "Regular vacation" "Overtime vacation" "Sick leave"; do
+  check_text src/data/dashboardFixture.ts "$card"
+done
+
+[ -x node_modules/.bin/vitest ] || fail "dependencies are missing; run npm ci"
+
+npm run check || fail "typecheck, component tests, or production build failed"
+npm run test:e2e || fail "Playwright UI validation failed"
+
+echo "Vacation Portal pre-commit checks passed."
