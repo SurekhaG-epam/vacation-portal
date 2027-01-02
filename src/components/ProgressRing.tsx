@@ -1,12 +1,13 @@
 export interface ProgressRingProps {
-  label: string
   percent: number
   size?: number
   strokeWidth?: number
+  ariaLabel: string
+  className?: string
 }
 
 export default function ProgressRing(props: ProgressRingProps) {
-  const { label, percent, size = 88, strokeWidth = 10 } = props
+  const { percent, size = 88, strokeWidth = 10, ariaLabel, className } = props
 
   const clamped = Math.min(100, Math.max(0, percent))
 
@@ -16,17 +17,19 @@ export default function ProgressRing(props: ProgressRingProps) {
   const circumference = 2 * Math.PI * r
   const dashoffset = circumference * (1 - clamped / 100)
 
+  const svgClassName = ['progress-ring', className].filter(Boolean).join(' ')
+
   return (
     <svg
-      className="progress-ring"
+      className={svgClassName}
       width={size}
       height={size}
       viewBox="0 0 100 100"
       role="img"
-      aria-label={label}
+      aria-label={ariaLabel}
       focusable="false"
     >
-      <title>{label}</title>
+      <title>{ariaLabel}</title>
 
       <circle
         className="progress-ring__track"
@@ -34,6 +37,7 @@ export default function ProgressRing(props: ProgressRingProps) {
         cy="50"
         r={r}
         fill="none"
+        stroke="currentColor"
         strokeWidth={strokeWidth}
       />
 
@@ -43,6 +47,7 @@ export default function ProgressRing(props: ProgressRingProps) {
         cy="50"
         r={r}
         fill="none"
+        stroke="currentColor"
         strokeWidth={strokeWidth}
         strokeLinecap="round"
         transform="rotate(-90 50 50)"
