@@ -12,8 +12,7 @@ export default function ProgressRing({ label, progress }: ProgressRingProps) {
   const radius = (size - strokeWidth) / 2
   const circumference = 2 * Math.PI * radius
 
-  const dashArray = circumference
-  const dashOffset = circumference * (1 - clampedProgress / 100)
+  const strokeDashoffset = circumference * (1 - clampedProgress / 100)
 
   return (
     <div className="progress-ring" role="img" aria-label={label}>
@@ -24,6 +23,7 @@ export default function ProgressRing({ label, progress }: ProgressRingProps) {
         aria-hidden="true"
         focusable="false"
       >
+        {/* Track */}
         <circle
           cx={size / 2}
           cy={size / 2}
@@ -33,6 +33,8 @@ export default function ProgressRing({ label, progress }: ProgressRingProps) {
           strokeOpacity={0.2}
           strokeWidth={strokeWidth}
         />
+
+        {/* Progress */}
         <circle
           cx={size / 2}
           cy={size / 2}
@@ -41,8 +43,8 @@ export default function ProgressRing({ label, progress }: ProgressRingProps) {
           stroke="currentColor"
           strokeWidth={strokeWidth}
           strokeLinecap="round"
-          strokeDasharray={dashArray}
-          strokeDashoffset={dashOffset}
+          strokeDasharray={circumference}
+          strokeDashoffset={strokeDashoffset}
           transform={`rotate(-90 ${size / 2} ${size / 2})`}
         />
       </svg>
