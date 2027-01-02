@@ -1,31 +1,27 @@
 interface ProgressRingProps {
   label: string
   /** Progress percentage from 0 to 100. */
-  progress: number
+  progressValue: number
   size?: number
   strokeWidth?: number
-  className?: string
+  children?: React.ReactNode
 }
 
 export default function ProgressRing({
   label,
-  progress,
+  progressValue,
   size = 88,
   strokeWidth = 8,
-  className,
+  children,
 }: ProgressRingProps) {
-  const clampedProgress = Math.min(100, Math.max(0, progress))
+  const clampedProgress = Math.min(100, Math.max(0, progressValue))
 
   const radius = (size - strokeWidth) / 2
   const circumference = 2 * Math.PI * radius
   const strokeDashoffset = circumference * (1 - clampedProgress / 100)
 
   return (
-    <div
-      className={className ? `progress-ring ${className}` : 'progress-ring'}
-      role="img"
-      aria-label={label}
-    >
+    <div role="img" aria-label={`${label} (${clampedProgress}%)`}>
       <svg
         width={size}
         height={size}
@@ -58,6 +54,8 @@ export default function ProgressRing({
           transform={`rotate(-90 ${size / 2} ${size / 2})`}
         />
       </svg>
+
+      {children ? <div>{children}</div> : null}
     </div>
   )
 }
