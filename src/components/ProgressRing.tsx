@@ -4,6 +4,8 @@ interface ProgressRingProps {
   label: string
   /** Progress percentage from 0 to 100. */
   progressValue: number
+  /** Optional presentational text displayed in the center of the ring (e.g., "72%"). */
+  progressLabel?: string
   size?: number
   strokeWidth?: number
 }
@@ -11,6 +13,7 @@ interface ProgressRingProps {
 export default function ProgressRing({
   label,
   progressValue,
+  progressLabel,
   size = 88,
   strokeWidth = 8,
 }: ProgressRingProps) {
@@ -19,6 +22,7 @@ export default function ProgressRing({
   const radius = (size - strokeWidth) / 2
   const circumference = 2 * Math.PI * radius
   const strokeDashoffset = circumference * (1 - clampedProgress / 100)
+  const center = size / 2
 
   return (
     <div role="img" aria-label={label}>
@@ -31,8 +35,8 @@ export default function ProgressRing({
       >
         {/* Track */}
         <circle
-          cx={size / 2}
-          cy={size / 2}
+          cx={center}
+          cy={center}
           r={radius}
           fill="none"
           stroke="currentColor"
@@ -42,8 +46,8 @@ export default function ProgressRing({
 
         {/* Progress */}
         <circle
-          cx={size / 2}
-          cy={size / 2}
+          cx={center}
+          cy={center}
           r={radius}
           fill="none"
           stroke="currentColor"
@@ -51,8 +55,22 @@ export default function ProgressRing({
           strokeLinecap="round"
           strokeDasharray={circumference}
           strokeDashoffset={strokeDashoffset}
-          transform={`rotate(-90 ${size / 2} ${size / 2})`}
+          transform={`rotate(-90 ${center} ${center})`}
         />
+
+        {progressLabel ? (
+          <text
+            x={center}
+            y={center}
+            textAnchor="middle"
+            dominantBaseline="middle"
+            fill="currentColor"
+            opacity={0.9}
+            aria-hidden="true"
+          >
+            {progressLabel}
+          </text>
+        ) : null}
       </svg>
     </div>
   )
