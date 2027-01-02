@@ -1,16 +1,14 @@
-export interface ProgressRingProps {
+export interface CircularProgressRingProps {
   percent: number
+  ariaLabel: string
   size?: number
   strokeWidth?: number
-  label?: string
-  ariaLabel?: string
 }
 
-export default function ProgressRing(props: ProgressRingProps) {
-  const { percent, size = 88, strokeWidth = 10, label, ariaLabel } = props
+export default function CircularProgressRing(props: CircularProgressRingProps) {
+  const { percent, ariaLabel, size = 44, strokeWidth = 6 } = props
 
   const clamped = Math.min(100, Math.max(0, percent))
-  const a11yLabel = ariaLabel || label || 'Progress'
 
   // Use a fixed viewBox (0..100) and compute radius in that coordinate space.
   // This keeps the math stable while allowing the rendered pixel size to vary via `size`.
@@ -25,11 +23,9 @@ export default function ProgressRing(props: ProgressRingProps) {
       height={size}
       viewBox="0 0 100 100"
       role="img"
-      aria-label={a11yLabel}
+      aria-label={ariaLabel}
       focusable="false"
     >
-      <title>{a11yLabel}</title>
-
       <circle
         className="progress-ring__track"
         cx="50"
@@ -55,18 +51,6 @@ export default function ProgressRing(props: ProgressRingProps) {
           strokeDashoffset: dashoffset,
         }}
       />
-
-      {label ? (
-        <text
-          className="progress-ring__label"
-          x="50"
-          y="50"
-          textAnchor="middle"
-          dominantBaseline="middle"
-        >
-          {label}
-        </text>
-      ) : null}
     </svg>
   )
 }
