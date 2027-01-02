@@ -6,7 +6,7 @@ export interface ProgressRingProps {
 }
 
 export default function ProgressRing(props: ProgressRingProps) {
-  const { label, percent, size = 88, strokeWidth = 8 } = props
+  const { label, percent, size = 88, strokeWidth = 10 } = props
 
   const clamped = Math.min(100, Math.max(0, percent))
 
