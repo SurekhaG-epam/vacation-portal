@@ -6,9 +6,12 @@ export interface ProgressRingProps {
 }
 
 export default function ProgressRing(props: ProgressRingProps) {
-  const { label, percent, size = 88, strokeWidth = 9 } = props
+  const { label, percent, size = 88, strokeWidth = 8 } = props
 
   const clamped = Math.min(100, Math.max(0, percent))
+
+  // Use a fixed viewBox (0..100) and compute radius in that coordinate space.
+  // This keeps the math stable while allowing the rendered pixel size to vary via `size`.
   const r = (100 - strokeWidth) / 2
   const circumference = 2 * Math.PI * r
   const dashoffset = circumference * (1 - clamped / 100)
