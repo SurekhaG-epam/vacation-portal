@@ -1,11 +1,11 @@
-export interface CircularProgressRingProps {
+export interface ProgressRingProps {
   label: string
   progress: number
   size?: number
   strokeWidth?: number
 }
 
-export default function CircularProgressRing(props: CircularProgressRingProps) {
+export default function ProgressRing(props: ProgressRingProps) {
   const { label, progress, size = 88, strokeWidth = 9 } = props
 
   const clamped = Math.min(100, Math.max(0, progress))
