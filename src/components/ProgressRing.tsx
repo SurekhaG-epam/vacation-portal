@@ -1,59 +1,63 @@
-export interface ProgressRingProps {
+export interface CircularProgressRingProps {
+  /** Progress value from 0 to 100 */
+  value: number
+  /** Accessible label (include any context needed, e.g. "Upload progress") */
   label: string
-  percent: number
+  /** Size in pixels */
   size?: number
+  /** Stroke width in pixels */
   strokeWidth?: number
   className?: string
 }
 
-export default function ProgressRing({
+export default function CircularProgressRing({
+  value,
   label,
-  percent,
-  size = 88,
-  strokeWidth = 10,
+  size = 40,
+  strokeWidth = 6,
   className,
-}: ProgressRingProps) {
-  const clampedPercent = Math.min(100, Math.max(0, percent))
+}: CircularProgressRingProps) {
+  const clampedValue = Math.min(100, Math.max(0, value))
 
   const radius = (size - strokeWidth) / 2
   const circumference = 2 * Math.PI * radius
-
   const strokeDasharray = circumference
-  const strokeDashoffset = circumference * (1 - clampedPercent / 100)
-
+  const strokeDashoffset = circumference * (1 - clampedValue / 100)
   const center = size / 2
 
   return (
-    <svg
-      width={size}
-      height={size}
-      viewBox={`0 0 ${size} ${size}`}
-      role="img"
-      aria-label={`${label} ${clampedPercent}%`}
-      focusable="false"
-      className={className}
-    >
-      <circle
-        className="progress-ring__track"
-        cx={center}
-        cy={center}
-        r={radius}
-        fill="none"
-        strokeWidth={strokeWidth}
-      />
+    <span className={['circular-progress', className].filter(Boolean).join(' ')}>
+      <svg
+        className="circular-progress__svg"
+        width={size}
+        height={size}
+        viewBox={`0 0 ${size} ${size}`}
+        role="img"
+        aria-label={label}
+        focusable="false"
+      >
+        <circle
+          className="circular-progress__track"
+          cx={center}
+          cy={center}
+          r={radius}
+          fill="none"
+          strokeWidth={strokeWidth}
+        />
 
-      <circle
-        className="progress-ring__progress"
-        cx={center}
-        cy={center}
-        r={radius}
-        fill="none"
-        strokeWidth={strokeWidth}
-        strokeDasharray={strokeDasharray}
-        strokeDashoffset={strokeDashoffset}
-        strokeLinecap="round"
-        transform={`rotate(-90 ${center} ${center})`}
-      />
-    </svg>
+        <circle
+          className="circular-progress__indicator"
+          cx={center}
+          cy={center}
+          r={radius}
+          fill="none"
+          strokeWidth={strokeWidth}
+          strokeDasharray={strokeDasharray}
+          strokeDashoffset={strokeDashoffset}
+          strokeLinecap="round"
+          transform={`rotate(-90 ${center} ${center})`}
+        />
+      </svg>
+    </span>
   )
 }
