@@ -22,7 +22,6 @@ export default function ProgressRing({
   const strokeDashoffset = circumference * (1 - clampedPercent / 100)
 
   const center = size / 2
-  const cutoutRadius = Math.max(0, radius - strokeWidth / 2)
 
   return (
     <svg
@@ -30,11 +29,14 @@ export default function ProgressRing({
       height={size}
       viewBox={`0 0 ${size} ${size}`}
       role="img"
-      aria-label={label}
+      aria-label={`${label} (${clampedPercent}%)`}
       focusable="false"
       className={className}
     >
-      <title>{label}</title>
+      <title>
+        {label} ({clampedPercent}%)
+      </title>
+
       <circle
         className="progress-ring__track"
         cx={center}
@@ -43,6 +45,7 @@ export default function ProgressRing({
         fill="none"
         strokeWidth={strokeWidth}
       />
+
       <circle
         className="progress-ring__progress"
         cx={center}
@@ -55,7 +58,6 @@ export default function ProgressRing({
         strokeLinecap="round"
         transform={`rotate(-90 ${center} ${center})`}
       />
-      <circle cx={center} cy={center} r={cutoutRadius} fill="white" />
     </svg>
   )
 }
