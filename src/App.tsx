@@ -1,14 +1,12 @@
 import LeaveBalanceCard from './components/LeaveBalanceCard'
-import { dashboardFixture } from './data/dashboardFixture'
-
-const tabs = ['Dashboard', 'Requests', 'Balances', 'Notifications'] as const
+import { dashboardFixture, dashboardTabs } from './data/dashboardFixture'
 
 export default function App() {
   return (
     <main className="portal">
       <header className="topbar">
         <nav aria-label="Primary navigation">
-          {tabs.map((tab) => (
+          {dashboardTabs.map((tab) => (
             <button
               type="button"
               className={tab === 'Dashboard' ? 'nav-tab active' : 'nav-tab'}
@@ -29,6 +27,7 @@ export default function App() {
             title={card.title}
             value={card.value}
             progressLabel={card.progressLabel}
+            progressPercent={card.progressPercent}
           />
         ))}
       </section>
