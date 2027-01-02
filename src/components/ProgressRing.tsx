@@ -1,5 +1,5 @@
 export interface CircularProgressRingProps {
-  value: number
+  percentage: number
   label: string
   size?: number
   strokeWidth?: number
@@ -7,53 +7,52 @@ export interface CircularProgressRingProps {
 }
 
 export default function CircularProgressRing({
-  value,
+  percentage,
   label,
-  size = 40,
-  strokeWidth = 6,
+  size = 88,
+  strokeWidth = 9,
   className,
 }: CircularProgressRingProps) {
-  const clampedValue = Math.min(100, Math.max(0, value))
+  const clampedPercentage = Math.min(100, Math.max(0, percentage))
 
-  const radius = (size - strokeWidth) / 2
+  const radius = 45
   const circumference = 2 * Math.PI * radius
   const strokeDasharray = circumference
-  const strokeDashoffset = circumference * (1 - clampedValue / 100)
-  const center = size / 2
+  const strokeDashoffset = circumference * (1 - clampedPercentage / 100)
 
   return (
-    <span className={['circular-progress', className].filter(Boolean).join(' ')}>
-      <svg
-        className="circular-progress__svg"
-        width={size}
-        height={size}
-        viewBox={`0 0 ${size} ${size}`}
-        role="img"
-        aria-label={label}
-        focusable="false"
-      >
-        <circle
-          className="circular-progress__track"
-          cx={center}
-          cy={center}
-          r={radius}
-          fill="none"
-          strokeWidth={strokeWidth}
-        />
+    <svg
+      className={['cpr', className].filter(Boolean).join(' ')}
+      width={size}
+      height={size}
+      viewBox="0 0 100 100"
+      role="img"
+      aria-label={label}
+      focusable="false"
+    >
+      <title>{label}</title>
 
-        <circle
-          className="circular-progress__indicator"
-          cx={center}
-          cy={center}
-          r={radius}
-          fill="none"
-          strokeWidth={strokeWidth}
-          strokeDasharray={strokeDasharray}
-          strokeDashoffset={strokeDashoffset}
-          strokeLinecap="round"
-          transform={`rotate(-90 ${center} ${center})`}
-        />
-      </svg>
-    </span>
+      <circle
+        className="cpr__track"
+        cx="50"
+        cy="50"
+        r={radius}
+        fill="none"
+        strokeWidth={strokeWidth}
+      />
+
+      <circle
+        className="cpr__progress"
+        cx="50"
+        cy="50"
+        r={radius}
+        fill="none"
+        strokeWidth={strokeWidth}
+        strokeDasharray={strokeDasharray}
+        strokeDashoffset={strokeDashoffset}
+        strokeLinecap="round"
+        transform="rotate(-90 50 50)"
+      />
+    </svg>
   )
 }
