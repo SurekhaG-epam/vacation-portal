@@ -2,20 +2,30 @@ interface ProgressRingProps {
   label: string
   /** Progress percentage from 0 to 100. */
   progress: number
+  size?: number
+  strokeWidth?: number
+  className?: string
 }
 
-export default function ProgressRing({ label, progress }: ProgressRingProps) {
+export default function ProgressRing({
+  label,
+  progress,
+  size = 88,
+  strokeWidth = 8,
+  className,
+}: ProgressRingProps) {
   const clampedProgress = Math.min(100, Math.max(0, progress))
 
-  const size = 88
-  const strokeWidth = 8
   const radius = (size - strokeWidth) / 2
   const circumference = 2 * Math.PI * radius
-
   const strokeDashoffset = circumference * (1 - clampedProgress / 100)
 
   return (
-    <div className="progress-ring" role="img" aria-label={label}>
+    <div
+      className={className ? `progress-ring ${className}` : 'progress-ring'}
+      role="img"
+      aria-label={label}
+    >
       <svg
         width={size}
         height={size}
