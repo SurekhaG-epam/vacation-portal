@@ -29,14 +29,10 @@ export default function ProgressRing({
       height={size}
       viewBox={`0 0 ${size} ${size}`}
       role="img"
-      aria-label={`${label} (${clampedPercent}%)`}
+      aria-label={`${label} ${clampedPercent}%`}
       focusable="false"
       className={className}
     >
-      <title>
-        {label} ({clampedPercent}%)
-      </title>
-
       <circle
         className="progress-ring__track"
         cx={center}
