@@ -1,11 +1,51 @@
 interface ProgressRingProps {
   label: string
+  /** Progress percentage from 0 to 100. */
+  progress: number
 }
 
-export default function ProgressRing({ label }: ProgressRingProps) {
+export default function ProgressRing({ label, progress }: ProgressRingProps) {
+  const clampedProgress = Math.min(100, Math.max(0, progress))
+
+  const size = 88
+  const strokeWidth = 8
+  const radius = (size - strokeWidth) / 2
+  const circumference = 2 * Math.PI * radius
+
+  const dashArray = circumference
+  const dashOffset = circumference * (1 - clampedProgress / 100)
+
   return (
     <div className="progress-ring" role="img" aria-label={label}>
-      <span aria-hidden="true" />
+      <svg
+        width={size}
+        height={size}
+        viewBox={`0 0 ${size} ${size}`}
+        aria-hidden="true"
+        focusable="false"
+      >
+        <circle
+          cx={size / 2}
+          cy={size / 2}
+          r={radius}
+          fill="none"
+          stroke="currentColor"
+          strokeOpacity={0.2}
+          strokeWidth={strokeWidth}
+        />
+        <circle
+          cx={size / 2}
+          cy={size / 2}
+          r={radius}
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={strokeWidth}
+          strokeLinecap="round"
+          strokeDasharray={dashArray}
+          strokeDashoffset={dashOffset}
+          transform={`rotate(-90 ${size / 2} ${size / 2})`}
+        />
+      </svg>
     </div>
   )
 }
