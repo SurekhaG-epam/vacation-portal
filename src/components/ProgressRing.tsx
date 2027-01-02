@@ -6,26 +6,17 @@ export interface CircularProgressRingProps {
   className?: string
 }
 
-export default function CircularProgressRing(
-  props: CircularProgressRingProps,
-) {
-  const {
-    label,
-    percentage,
-    size = 88,
-    strokeWidth = 9,
-    className,
-  } = props
+export default function CircularProgressRing(props: CircularProgressRingProps) {
+  const { label, percentage, size = 88, strokeWidth = 9, className } = props
 
   const pct = Math.min(100, Math.max(0, percentage))
-
   const r = (100 - strokeWidth) / 2
   const circumference = 2 * Math.PI * r
   const dashoffset = circumference * (1 - pct / 100)
 
   return (
     <svg
-      className={`cpr ${className ?? ''}`}
+      className={['cpr', className].filter(Boolean).join(' ')}
       width={size}
       height={size}
       viewBox="0 0 100 100"
