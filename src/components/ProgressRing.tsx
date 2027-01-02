@@ -5,6 +5,7 @@ export interface ProgressRingProps {
   percent: number
   size?: number
   strokeWidth?: number
+  className?: string
 }
 
 export default function ProgressRing({
@@ -12,12 +13,18 @@ export default function ProgressRing({
   percent,
   size = 88,
   strokeWidth = 10,
+  className,
 }: ProgressRingProps) {
-  const pct = Math.min(100, Math.max(0, percent))
+  const clampedPercent = Math.min(100, Math.max(0, percent))
 
   const radius = (size - strokeWidth) / 2
   const circumference = 2 * Math.PI * radius
-  const progressOffset = circumference * (1 - pct / 100)
+
+  const strokeDasharray = circumference
+  const strokeDashoffset = circumference * (1 - clampedPercent / 100)
+
+  const center = size / 2
+  const cutoutRadius = Math.max(0, radius - strokeWidth / 2)
 
   return (
     <svg
@@ -26,33 +33,34 @@ export default function ProgressRing({
       viewBox={`0 0 ${size} ${size}`}
       role="img"
       aria-label={label}
-      className="progress-ring-svg"
+      focusable="false"
+      className={className}
     >
       <title>{label}</title>
 
       <circle
-        className="progress-ring-track"
-        cx={size / 2}
-        cy={size / 2}
+        className="progress-ring__track"
+        cx={center}
+        cy={center}
         r={radius}
         fill="none"
-        stroke="#d9e7fb"
         strokeWidth={strokeWidth}
       />
 
       <circle
-        className="progress-ring-progress"
-        cx={size / 2}
-        cy={size / 2}
+        className="progress-ring__progress"
+        cx={center}
+        cy={center}
         r={radius}
         fill="none"
-        stroke="#2457c5"
         strokeWidth={strokeWidth}
-        strokeDasharray={circumference}
-        strokeDashoffset={progressOffset}
+        strokeDasharray={strokeDasharray}
+        strokeDashoffset={strokeDashoffset}
         strokeLinecap="round"
-        transform={`rotate(-90 ${size / 2} ${size / 2})`}
+        transform={`rotate(-90 ${center} ${center})`}
       />
+
+      <circle cx={center} cy={center} r={cutoutRadius} fill="white" />
     </svg>
   )
 }
