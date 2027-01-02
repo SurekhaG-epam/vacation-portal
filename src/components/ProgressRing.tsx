@@ -1,28 +1,31 @@
 export interface CircularProgressRingProps {
-  percentage: number
   label: string
+  percentage: number
   size?: number
   strokeWidth?: number
   className?: string
 }
 
-export default function CircularProgressRing({
-  percentage,
-  label,
-  size = 88,
-  strokeWidth = 9,
-  className,
-}: CircularProgressRingProps) {
-  const clampedPercentage = Math.min(100, Math.max(0, percentage))
+export default function CircularProgressRing(
+  props: CircularProgressRingProps,
+) {
+  const {
+    label,
+    percentage,
+    size = 88,
+    strokeWidth = 9,
+    className,
+  } = props
 
-  const radius = 45
-  const circumference = 2 * Math.PI * radius
-  const strokeDasharray = circumference
-  const strokeDashoffset = circumference * (1 - clampedPercentage / 100)
+  const pct = Math.min(100, Math.max(0, percentage))
+
+  const r = (100 - strokeWidth) / 2
+  const circumference = 2 * Math.PI * r
+  const dashoffset = circumference * (1 - pct / 100)
 
   return (
     <svg
-      className={['cpr', className].filter(Boolean).join(' ')}
+      className={`cpr ${className ?? ''}`}
       width={size}
       height={size}
       viewBox="0 0 100 100"
@@ -36,7 +39,7 @@ export default function CircularProgressRing({
         className="cpr__track"
         cx="50"
         cy="50"
-        r={radius}
+        r={r}
         fill="none"
         strokeWidth={strokeWidth}
       />
@@ -45,13 +48,15 @@ export default function CircularProgressRing({
         className="cpr__progress"
         cx="50"
         cy="50"
-        r={radius}
+        r={r}
         fill="none"
         strokeWidth={strokeWidth}
-        strokeDasharray={strokeDasharray}
-        strokeDashoffset={strokeDashoffset}
         strokeLinecap="round"
         transform="rotate(-90 50 50)"
+        style={{
+          strokeDasharray: circumference,
+          strokeDashoffset: dashoffset,
+        }}
       />
     </svg>
   )
