@@ -14,8 +14,8 @@ export default function CircularProgressRing({
   percentage,
   size = 88,
   strokeWidth = 10,
-  trackColor = '#e5e7eb',
-  progressColor = '#111827',
+  trackColor = '#d9e7fb',
+  progressColor = '#2457c5',
 }: CircularProgressRingProps) {
   const pct = Math.min(100, Math.max(0, percentage))
 
@@ -32,6 +32,7 @@ export default function CircularProgressRing({
       aria-label={label}
       className="progress-ring-svg"
     >
+      <title>{label}</title>
       <circle
         className="progress-ring-track"
         cx={size / 2}
