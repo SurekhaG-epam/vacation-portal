@@ -6,8 +6,6 @@ interface ProgressRingProps {
   progressValue: number
   size?: number
   strokeWidth?: number
-  className?: string
-  children?: React.ReactNode
 }
 
 export default function ProgressRing({
@@ -15,8 +13,6 @@ export default function ProgressRing({
   progressValue,
   size = 88,
   strokeWidth = 8,
-  className,
-  children,
 }: ProgressRingProps) {
   const clampedProgress = Math.min(100, Math.max(0, progressValue))
 
@@ -24,10 +20,8 @@ export default function ProgressRing({
   const circumference = 2 * Math.PI * radius
   const strokeDashoffset = circumference * (1 - clampedProgress / 100)
 
-  const rootClassName = ['progress-ring', className].filter(Boolean).join(' ')
-
   return (
-    <div className={rootClassName} role="img" aria-label={`${label} (${clampedProgress}%)`}>
+    <div role="img" aria-label={label}>
       <svg
         width={size}
         height={size}
@@ -60,8 +54,6 @@ export default function ProgressRing({
           transform={`rotate(-90 ${size / 2} ${size / 2})`}
         />
       </svg>
-
-      {children ? <div className="progress-ring__content">{children}</div> : null}
     </div>
   )
 }
