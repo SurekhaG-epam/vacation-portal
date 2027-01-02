@@ -1,5 +1,3 @@
-import React from 'react'
-
 export interface ProgressRingProps {
   label: string
   percent: number
@@ -37,7 +35,6 @@ export default function ProgressRing({
       className={className}
     >
       <title>{label}</title>
-
       <circle
         className="progress-ring__track"
         cx={center}
@@ -46,7 +43,6 @@ export default function ProgressRing({
         fill="none"
         strokeWidth={strokeWidth}
       />
-
       <circle
         className="progress-ring__progress"
         cx={center}
@@ -59,7 +55,6 @@ export default function ProgressRing({
         strokeLinecap="round"
         transform={`rotate(-90 ${center} ${center})`}
       />
-
       <circle cx={center} cy={center} r={cutoutRadius} fill="white" />
     </svg>
   )
