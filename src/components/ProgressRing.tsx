@@ -1,11 +1,7 @@
 export interface CircularProgressRingProps {
-  /** Progress value from 0 to 100 */
   value: number
-  /** Accessible label (include any context needed, e.g. "Upload progress") */
   label: string
-  /** Size in pixels */
   size?: number
-  /** Stroke width in pixels */
   strokeWidth?: number
   className?: string
 }
